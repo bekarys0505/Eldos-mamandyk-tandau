@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кәсіп таңдауға көмектесетін сайт</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="ks-title">Кәсіп таңдау — жеңіл және тез</h1>
+          <p>Қазақстан бойынша негізгі бағыттар мен мамандықтарды көріп, өзіңізге сәйкес келетінді таңдаңыз.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <button id="view-favs" class="btn btn-outline-light">
+            Таңдауларым <span id="fav-count" class="badge bg-danger ms-2">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <div class="row gy-3">
+      <div class="col-lg-4">
+        <div class="card p-3">
+          <h5>Бағыттар</h5>
+          <div id="directions" class="list-group mt-2"></div>
+          <hr>
+          <h6>Іздеу</h6>
+          <input id="search" class="form-control" placeholder="мамандық атауы бойынша іздеу...">
+          <div class="mt-3 small text-muted">Фильтр: елдегі танымал бағыттар.</div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="row mb-2">
+          <div class="col-8">
+            <h5 id="selected-dir">Барлық бағыттар</h5>
+          </div>
+          <div class="col-4 text-end">
+            <select id="sort" class="form-select form-select-sm w-auto d-inline-block">
+              <option value="popular">Танымал бойынша</option>
+              <option value="alpha">Әріп тәртібі</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="specials" class="row g-3"></div>
+        <div id="no-results" class="no-results d-none">Нәтиже табылмады.</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal fade" id="detailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modal-title">Мамандық туралы</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-desc"></p>
+          <ul id="modal-list"></ul>
+          <div class="mt-3">
+            <button id="add-fav" class="btn btn-primary">Таңдауға қосу</button>
+            <button id="share-btn" class="btn btn-outline-secondary ms-2">Сілтемені көшіру</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- ============================================ -->
+  <!-- FOOTER (САЙТТЫҢ АСТЫҢҒЫ БӨЛІГІ)              -->
+  <!-- ============================================ -->
+  <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+    <div class="container text-md-left">
+      <div class="row text-md-left">
+
+        <!-- 1-баған: Компания туралы -->
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">MamanTandau</h5>
+          <p>
+            Біз сізге болашақ мамандығыңызды қатесіз таңдауға көмектесеміз. 
+            Арманыңызға бір қадам жақындаңыз!
+          </p>
+          <p>
+            <small class="text-white-50">© 2025 Барлық құқықтар қорғалған</small>
+          </p>
+        </div>
+
+        <!-- 2-баған: Пайдалы ақпарат -->
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Ақпарат</h5>
+          <p>
+            <a href="#" class="text-white" style="text-decoration: none;">Құпиялылық саясаты</a>
+          </p>
+          <p>
+            <a href="#" class="text-white" style="text-decoration: none;">Пайдаланушы келісімі</a>
+          </p>
+          <p>
+            <a href="#" class="text-white" style="text-decoration: none;">Оферта шарты</a>
+          </p>
+          <p>
+            <a href="#" class="text-white" style="text-decoration: none;">Біз туралы</a>
+          </p>
+        </div>
+
+        <!-- 3-баған: Пайдалы сілтемелер (Сен сұраған жер) -->
+        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Ресурстар</h5>
+          <p>
+            <!-- ЖОО-лар тізімі бар сайтқа сілтеме (мысалы, univ.kz немесе enbek.kz) -->
+            <a href="https://univ.kz/" target="_blank" class="text-white" style="text-decoration: none;">
+               🎓 ҚР ЖОО-лары
+            </a>
+          </p>
+          <p>
+            <!-- Мамандық таңдау туралы YouTube видео -->
+            <a href="https://www.youtube.com/results?search_query=мамандық+таңдау" target="_blank" class="text-white" style="text-decoration: none;">
+               📺 YouTube (Кеңестер)
+            </a>
+          </p>
+          <p>
+            <!-- ҰБТ және тест орталығының сайты -->
+            <a href="https://testcenter.kz/" target="_blank" class="text-white" style="text-decoration: none;">
+               📝 ҰБТ Орталығы
+            </a>
+          </p>
+          <p>
+             <!-- Гранттар туралы ақпарат -->
+            <a href="https://egov.kz/cms/kk/articles/education/grants_for_students" target="_blank" class="text-white" style="text-decoration: none;">
+               💰 Гранттар тізімі
+            </a>
+          </p>
+        </div>
+
+        <!-- 4-баған: Байланыс -->
+        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+          <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Байланыс</h5>
+          <p>
+            <i class="fas fa-home mr-3"></i> Көкшетау қ., Абай даңғылы 76
+          </p>
+          <p>
+            <i class="fas fa-envelope mr-3"></i> info@mamantandau.kz
+          </p>
+          <p>
+            <i class="fas fa-phone mr-3"></i> +7 (705) 430 46 04
+          </p>
+          
+          <!-- WhatsApp батырмасы -->
+          <div class="mt-4">
+             <a href="https://wa.me/77054304604" target="_blank" class="btn btn-outline-light btn-floating m-1">
+               <i class="fab fa-whatsapp"></i> WhatsApp
+             </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
